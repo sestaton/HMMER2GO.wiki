@@ -1,3 +1,7 @@
+Guide to wiki contents:
+ * [Installing dependencies](https://github.com/sestaton/HMMER2GO/wiki/Installing-dependencies)
+--------
+
 Basic usage information for HMMER2GO can be obtained by executing the program with no arguments.
 
     $ hmmer2go
