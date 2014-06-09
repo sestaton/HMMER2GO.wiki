@@ -2,11 +2,23 @@ In the following examples we will start with a file of DNA sequences for a set o
 
 --------------------------------------------------------------------------------------------------------------
 
-Starting with a file of DNA sequences, we first want to get the longest open reading frame (ORF) for each gene and translate those sequences.
+### Finding Open Reading Frames (ORFs)
 
-    hmmer2go getorf -i genes.fasta -o genes_orfs.faa
+Starting with a file of DNA sequences (called "genes.fasta"), we first want to get the longest ORF for each gene and translate those sequences. In the simplest case, we can just specify the input and output files. For example, 
 
-Next, we search our ORFs for coding domains. 
+    hmmer2go getorf -i genes.fasta -o genes_orfs.faa --verbose
+
+There are additional options that we could specify with this command. One useful option is to specify the minimum length of ORFs to report. The default minimum ORF length is 80 nt, but would could increase this.
+
+    hmmer2go getorf -i genes.fasta -o genes_orfs.faa -l 100 --verbose
+
+For more information on this command, and for an explanation of each option, read the documentation with:
+
+    perldoc hmmer2go getorf
+
+### Finding protein domain matches
+
+With the ORFs obtained from the `hmmer2go getorf` command we can now search for domain matches. 
 
     hmmer2go search -i genes_orfs.faa -d Pfam-A.hmm 
 
