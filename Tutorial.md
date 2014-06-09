@@ -22,9 +22,9 @@ With the ORFs obtained from the `hmmer2go getorf` command we can now search for 
 
     hmmer2go search -i genes_orfs.faa -d Pfam-A.hmm 
 
-The above command will create three files: genes_orfs_hmmscan-pfamA.out, 
-	                                   genes_orfs_hmmscan-pfamA.domtblout, 
- 	                                   and genes_orfs_hmmscan-pfamA.tblout
+The above command will create three files: genes_orfs_Pfam-A.out, 
+	                                   genes_orfs_Pfam-A.domtblout, 
+ 	                                   and genes_orfs_Pfam-A.tblout
 
 ### Obtaining Pfam->GO mappings
 
@@ -38,9 +38,15 @@ The above command creates the file: pfam2go.
 
 Now we can map the protein domain matches to GO terms.
 
-    hmmer2go mapterms -i genes_orfs_hmmscan-pfamA.tblout -p pfam2go -o genes_orfs_hmmscan-pfamA_GO.tsv --map
+    hmmer2go mapterms -i genes_orfs_Pfam-A.tblout -p pfam2go -o genes_orfs_Pfam-A_GO.tsv --map
 
-This last command will create two output files: genes_orfs_hmmscan-pfamA_GO.tsv, 
-                                                and genes_orfs_hmmscan-pfamA_GO_GOterm_mapping.tblout
+This last command will create two output files: genes_orfs_Pfam-A_GO.tsv, 
+                                                and genes_orfs_Pfam-A_GO_GOterm_mapping.tsv
 
 The first output file is a tab-delimited table with a description of each domain, including the GO terms and the associated functions. The last file is a two column table with the sequence name in the first column and the GO terms associated with that sequence in the second column.
+
+Some statistical analysis packages, such as Ontologizer, require a GAF file as input. This can be created with the `hmmer2go map2gaf` command.
+
+    hmmer2go map2gaf -i genes_orfs_Pfam-A_GO_GOterm_mapping.tsv -o genes_orfs_Pfam-A_GO_GOterm_mapping.gaf -s 'Helianthus annuus'
+
+The species name is required and it should be given in quotes as shown above. 
