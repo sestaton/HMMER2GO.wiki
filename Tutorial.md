@@ -26,11 +26,15 @@ The above command will create three files: genes_orfs_hmmscan-pfamA.out,
 	                                   genes_orfs_hmmscan-pfamA.domtblout, 
  	                                   and genes_orfs_hmmscan-pfamA.tblout
 
+### Obtaining Pfam->GO mappings
+
 We will now use the table of domain matches to map GO terms. To do this we first need to download the Pfam->Gene Ontology mappings. This can be done with a single command:
 
     hmmer2go fetch
 
 The above command creates the file: pfam2go.
+
+### Mapping domain matches to GO terms
 
 Now we can map the protein domain matches to GO terms.
 
