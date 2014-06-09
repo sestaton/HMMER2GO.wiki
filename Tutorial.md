@@ -1,4 +1,5 @@
 In the following examples we will start with a file of DNA sequences for a set of genes of interest and we will end up with a mapping of GO terms for each sequence.
+
 --------------------------------------------------------------------------------------------------------------
 
 Starting with a file of DNA sequences, we first want to get the longest open reading frame (ORF) for each gene and translate those sequences.
