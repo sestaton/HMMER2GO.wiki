@@ -11,7 +11,7 @@ Basic usage information for HMMER2GO can be obtained by executing the program wi
       mapterms: Map PFAM IDs from HMMscan search to GO terms.
         search: Run HMMscan on translated ORFs against Pfam database.
 
-There is a help option available to all commands for getting specific usage information. For example, to get usage information for the getorf command, we can run the following command:
+There is a help option available to all commands for getting specific usage information. For example, to get usage information for the `hmmer2go getorf` command, we can run the following command:
 
     $ hmmer2go help getorf
     hmmer2go getorf [-ilostv] [long options...]
