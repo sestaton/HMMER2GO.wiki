@@ -24,3 +24,7 @@ There is a help option available to all commands for getting specific usage info
 	--nm --nomet     Do not report only those ORFs starting with
 	                 Methionine
 	-v --verbose     Print results to the terminal
+
+The full documentation for each command can be accessed by specifying the manual option.
+
+    $ hmmer2go getorf --man
