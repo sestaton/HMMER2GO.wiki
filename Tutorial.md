@@ -14,7 +14,7 @@ There are additional options that we could specify with this command. One useful
 
 For more information on this command, and for an explanation of each option, read the documentation with:
 
-    perldoc hmmer2go getorf
+    hmmer2go getorf --man
 
 ### Finding protein domain matches
 
@@ -32,7 +32,7 @@ The above command will create three files:
 
 We will now use the table of domain matches to map GO terms. To do this we first need to download the Pfam->Gene Ontology mappings. This can be done with a single command:
 
-    hmmer2go fetch
+    hmmer2go fetchmap
 
 The above command creates the file: pfam2go.
 
