@@ -12,6 +12,10 @@ There are additional options that we could specify with this command. One useful
 
     hmmer2go getorf -i genes.fasta -o genes_orfs.faa -l 100 --verbose
 
+For some data sets, it may be of interest to find all the ORFs for a particular sequence, like a genomic contig, for example. That can be accomplished with the option to specify all ORFs should be returned.
+
+    hmmer2go getorf -i contigs.fasta -o contigs_orfs_all.faa --verbose
+
 For more information on this command, and for an explanation of each option, read the documentation with:
 
     hmmer2go getorf --man
