@@ -36,7 +36,7 @@ The above command will create three files:
 
 We will now use the table of domain matches to map GO terms. To do this we first need to download the Pfam->Gene Ontology mappings. This can be done with a single command:
 
-    hmmer2go fetchmap
+    hmmer2go fetchmap -o pfam2go
 
 The above command creates the file: pfam2go.
 
