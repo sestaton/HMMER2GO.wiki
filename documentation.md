@@ -13,12 +13,12 @@ Basic usage information for HMMER2GO can be obtained by executing the program wi
 
 There is a help option available to all commands for getting specific usage information. For example, to get usage information for the `hmmer2go getorf` command, we can run the following command:
 
-    $ hmmer2go help getorf
-    hmmer2go getorf [-ilostv] [long options...]
+    $ hmmer2go getorf [-ailostv] [long options...]
 
-    	-i --infile      The fasta files to be translated
+	-i --infile      The fasta files to be translated
 	-o --outfile     A file to place the translated sequences
 	-l --orflen      The minimum length for which to report an ORF
+	-a --all         Annotate all the ORFs, not just the longest one
 	-t --translate   Determines what to report for each ORF
 	-s --sameframe   Report all ORFs in the same (sense) frame
 	--nm --nomet     Do not report only those ORFs starting with
