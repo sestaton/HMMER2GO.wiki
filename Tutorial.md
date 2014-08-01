@@ -14,7 +14,7 @@ There are additional options that we could specify with this command. One useful
 
 For some data sets, it may be of interest to find all the ORFs for a particular sequence, like a genomic contig, for example. That can be accomplished with the option to specify all ORFs should be returned.
 
-    hmmer2go getorf -i contigs.fasta -o contigs_orfs_all.faa --verbose
+    hmmer2go getorf -i contigs.fasta -o contigs_orfs_all.faa --all --verbose
 
 For more information on this command, and for an explanation of each option, read the documentation with:
 
