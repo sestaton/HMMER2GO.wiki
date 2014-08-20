@@ -1,4 +1,4 @@
-The script below will fetch the latest _Arabidopsis thaliana_ coding sequences and run the full analysis. In order, that would be 1) finding ORFs, 2) search the translated ORFs for domain matches, 3) downloading the protein domain to GO term mappings, and finally 4) tabulating the type and number of GO terms for each sequence.
+The script below will fetch the latest _Arabidopsis thaliana_ coding sequences and run the full analysis. In order, that would be 1) finding the longest ORF for each sequence and translating them, 2) searching the translated ORFs for domain matches, 3) downloading the protein domain to GO term mappings, and finally 4) tabulating the type and number of GO terms for each sequence.
 
 ```bash
  #!/bin/bash
