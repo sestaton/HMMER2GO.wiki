@@ -30,7 +30,7 @@ hmmer2go fetchmap -o $pfam2go
 hmmer2go mapterms -i $pfam_out -p $pfam2go -o $pfam_GO --map
 ```
 
-This script will take about one day to run, ~17 hours on my machine, so use `nohup` or your queuing system. Note that you will have to edit line 12 above and add the location of the Pfam HMM models you want to use. The expected output should be:
+This script will take about one day to run (more specifically, it took ~17 hours on my machine), so use `nohup` or your queuing system. Note that you will have to edit line 12 above and add the location of the Pfam HMM models you want to use. The expected output should be:
 
     25876 query sequences with 116227 GO terms mapped in file Arabidopsis_thaliana_GOterm_mapping.tsv.
 
