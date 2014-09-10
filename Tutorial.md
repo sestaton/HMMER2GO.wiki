@@ -6,7 +6,11 @@ In the following examples we will start with a file of DNA sequences for a set o
 
 Starting with a file of DNA sequences (called "genes.fasta"), we first want to get the longest ORF for each gene and translate those sequences. In the simplest case, we can just specify the input and output files. For example, 
 
-    hmmer2go getorf -i genes.fasta -o genes_orfs.faa --verbose
+    hmmer2go getorf -i genes.fasta -o genes_orfs_aa.faa --verbose
+
+We can easily get the nucleotides for those translated ORFs by specifying the output type with the "-t" option:
+
+    hmmer2go getorf -i genes.fasta -o genes_orfs_nt.fas -t 2 --verbose
 
 There are additional options that we could specify with this command. One useful option is to specify the minimum length of ORFs to report. The default minimum ORF length is 80 nt, but would could increase this.
 
