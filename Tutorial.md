@@ -28,9 +28,9 @@ For more information on this command, and for an explanation of each option, rea
 
 With the ORFs obtained from the `hmmer2go getorf` command we can now search for domain matches. 
 
-    hmmer2go search -i genes_orfs.faa -d Pfam-A.hmm 
+    hmmer2go search -i genes_orfs.faa -d Pfam-A.hmm -n 4
 
-The above command will create three files: 
+The above command specifies 4 CPUs to be used, and when completed will produce three files: 
 
     genes_orfs_Pfam-A.out,
     genes_orfs_Pfam-A.domtblout, 
