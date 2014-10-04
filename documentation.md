@@ -3,14 +3,15 @@ Basic usage information for HMMER2GO can be obtained by executing the program wi
     $ hmmer2go
     Available commands:
 
-      commands: list the application's commands
-          help: display a command's help screen
+    commands: list the application's commands
+        help: display a command's help screen
 
-      fetchmap: Download the latest Pfam2GO mappings.
-        getorf: Run EMBOSS getorf and extract the reading frames.
-       map2gaf: Generate association file for gene and GO term mappings.
-      mapterms: Map PFAM IDs from HMMscan search to GO terms.
-        search: Run HMMscan on translated ORFs against Pfam database.
+    fetchmap: Download the latest Pfam2GO mappings.
+      getorf: Run EMBOSS getorf and extract the reading frames.
+     map2gaf: Generate association file for gene and GO term mappings.
+    mapterms: Map PFAM IDs from HMMscan search to GO terms.
+  pfamsearch: Search terms against Pfam entries and create a custom HMM database.
+         run: Run HMMscan on translated ORFs against Pfam database.
 
 There is a help option available to all commands for getting specific usage information. For example, to get usage information for the `hmmer2go getorf` command, we can run the following command:
 
