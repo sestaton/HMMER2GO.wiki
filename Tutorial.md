@@ -28,7 +28,7 @@ For more information on this command, and for an explanation of each option, rea
 
 With the ORFs obtained from the `hmmer2go getorf` command we can now search for domain matches. 
 
-    hmmer2go search -i genes_orfs.faa -d Pfam-A.hmm -n 4
+    hmmer2go run -i genes_orfs.faa -d Pfam-A.hmm -n 4
 
 The above command specifies 4 CPUs to be used, and when completed will produce three files: 
 
@@ -36,19 +36,23 @@ The above command specifies 4 CPUs to be used, and when completed will produce t
     genes_orfs_Pfam-A.domtblout, 
     and genes_orfs_Pfam-A.tblout
 
-### Obtaining Pfam->GO mappings
+### Obtaining Pfam->GO mappings (Optional)
 
 We will now use the table of domain matches to map GO terms. To do this we first need to download the Pfam->Gene Ontology mappings. This can be done with a single command:
 
     hmmer2go fetchmap -o pfam2go
 
-The above command creates the file: pfam2go.
+The above command creates the file: pfam2go. Note that this step isn't strictly necessary, but it may save a little time in a pipeline to avoid retrieving the mapping file every iteration of an analysis.
 
 ### Mapping domain matches to GO terms
 
 Now we can map the protein domain matches to GO terms.
 
     hmmer2go mapterms -i genes_orfs_Pfam-A.tblout -p pfam2go -o genes_orfs_Pfam-A_GO.tsv --map
+
+Note that in the above command a 'pfam2go' mapping file is provided, though it isn't necessary. The same result is obtained with the following command:
+
+    hmmer2go mapterms -i genes_orfs_Pfam-A.tblout -o genes_orfs_Pfam-A_GO.tsv --map
 
 This last command will create two output files: 
 
