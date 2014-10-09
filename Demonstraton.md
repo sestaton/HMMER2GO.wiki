@@ -11,7 +11,6 @@ Athal_base=$(echo ${Athal_cdna} | sed 's/\.fa//')
 Athal_orfs=${Athal_base}_orfs.faa
 pfam_out=${Athal_base}_orfs_Pfam-A.tblout
 pfam_GO=${Athal_base}_orfs_Pfam-A_GO.tsv
-pfam2go=pfam2go
 pfam_db=/db/pfam/latest/Pfam-A.hmm # Edit to the location of the models you want to use
 
 wget -O $Athal_cdnacmp http://ftp.gramene.org/release41/data/fasta/arabidopsis_thaliana/cdna/$Athal_cdnacmp
@@ -21,10 +20,7 @@ gzip -dc $Athal_cdnacmp | sed 's/\./_/g' > $Athal_cdna
 hmmer2go getorf -i $Athal_cdna -o $Athal_orfs
 
 ## Find domain matches
-hmmer2go search -i $Athal_orfs -d $pfam_db
-
-## Get latest Pfam -> GO mappings
-hmmer2go fetchmap -o $pfam2go
+hmmer2go run -i $Athal_orfs -d $pfam_db
 
 ## Find Pfam -> GO term mapping
 hmmer2go mapterms -i $pfam_out -p $pfam2go -o $pfam_GO --map
