@@ -30,7 +30,9 @@ Often we have a specific question in mind and don't want to 1) search all of Pfa
 
     hmmer2go pfamsearch -t mads,mads-box -o mads_mads-box_pfamsearch.out
 
-The log file is tab-delimited and contains three fields: `Pfam-accession Pfam-ID Description`
+The log file is tab-delimited and contains three fields: 
+
+    Pfam-accession Pfam-ID Description
 
 This command should run very fast. If the results are relevant (determined by analyzing the log file), you can easily create a custom HMM database formatted for `hmmer2go run` (described below) with one extra flag.
 
