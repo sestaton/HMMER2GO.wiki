@@ -24,6 +24,23 @@ For more information on this command, and for an explanation of each option, rea
 
     hmmer2go getorf --man
 
+### Creating a custom HMM database
+
+Often we have a specific question in mind and don't want to 1) search all of Pfam and 2) parse through all the results to get the interesting bits. The command below will run a Pfam search of one or more terms (separated by a comma) and log the results.
+
+    hmmer2go pfamsearch -t mads,mads-box -o mads_mads-box_pfamsearch.out
+
+This command should run very fast. If the results are relevant, you can easily create a custom HMM database formatted for `hmmer2go run` (described below) with one extra flag.
+
+    hmmer2go pfam2go -t mads,mads-box -o mads_mads-box_pfamsearch.out -d
+
+This command will create a formatted database in a separate directory. To run the HMMER search on this specific custom database, you would do the following:
+
+    hmmer2go run -i genes_orfs.faa -d mads+mads-box_hmms/mads+mads-box.hmm
+
+Note the database will be in directory within the search term postfixed with "_hmms" and the database will be the search term postfixed with ".hmm" (also note that in both the directory and database name, the commas have be replaced with the plus ("+") sign.)
+
+The examples below follow the typical case of searching against Pfam-A, instead of a custom database. 
 ### Finding protein domain matches
 
 With the ORFs obtained from the `hmmer2go getorf` command we can now search for domain matches. 
