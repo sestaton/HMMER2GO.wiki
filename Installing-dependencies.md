@@ -1,4 +1,4 @@
-On Linux, EMBOSS and HMMER can be installed through the package manager. For example, on Ubunutu the following command would install the dependencies.
+On Linux, EMBOSS and HMMER can be installed through the package manager but we want to get the latest HMMER to ensure that hmmer2go works with all models from Pfam. For example, on Ubuntu the following command would install the dependencies.
 
     wget http://selab.janelia.org/software/hmmer3/3.1b2/hmmer-3.1b2-linux-intel-x86_64.tar.gz
     tar xzf hmmer-3.1b2-linux-intel-x86_64.tar.gz
