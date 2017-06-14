@@ -36,7 +36,7 @@ The log file is tab-delimited and contains three fields:
 
 This command should run very fast. If the results are relevant (determined by analyzing the log file), you can easily create a custom HMM database formatted for `hmmer2go run` (described below) with one extra flag.
 
-    hmmer2go pfam2go -t mads,mads-box -o mads_mads-box_pfamsearch.out -d
+    hmmer2go pfamsearch -t mads,mads-box -o mads_mads-box_pfamsearch.out -d
 
 This command will create a formatted database in a separate directory. To run the HMMER search on this specific custom database, you would do the following:
 
