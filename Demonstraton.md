@@ -50,11 +50,14 @@ This script will take about one day to run (more specifically, it took ~17 hours
 First, you will have to download [Ontologizer](http://ontologizer.de/intro/) and have Java installed. The following is a very simple example. The study set in a real use case would be derived from some experimental result.
 
 Generate the population set:
+
     egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | cut -f2 | sort > athal_popset.txt
 
 For the sake of example, we will create a study set of IDs based on the description (replace <term description> with any terms of interest, for example, "ATP"):
+
     egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_popset.txt
 
+    ```bash
     #!/bin/bash
 
     # Download the same GO ontology used by HMMER2GO
@@ -68,3 +71,4 @@ For the sake of example, we will create a study set of IDs based on the descript
          -g go.obo \
          -p athal_popset.txt \
          -o athal_ontologizer
+    ```
