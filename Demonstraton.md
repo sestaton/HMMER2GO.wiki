@@ -57,18 +57,20 @@ For the sake of example, we will create a study set of IDs based on the descript
 
     egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_popset.txt
 
-    ```bash
-    #!/bin/bash
+With the population and study sets prepared, we can now run Ontologizer:
 
-    # Download the same GO ontology used by HMMER2GO
-    wget http://purl.obolibrary.org/obo/go/go-basic.obo
+```bash
+#!/bin/bash
 
-    gaf=Arabidopsis_thaliana_GOterm_mapping.gaf
+# Download the same GO ontology used by HMMER2GO
+wget http://purl.obolibrary.org/obo/go/go-basic.obo
 
-    java -jar Ontologizer.jar \
-         -s athal_studyset.txt \
-         -a $gaf \
-         -g go.obo \
-         -p athal_popset.txt \
-         -o athal_ontologizer
-    ```
+gaf=Arabidopsis_thaliana_GOterm_mapping.gaf
+
+java -jar Ontologizer.jar \
+     -s athal_studyset.txt \
+     -a $gaf \
+     -g go.obo \
+     -p athal_popset.txt \
+     -o athal_ontologizer
+```
