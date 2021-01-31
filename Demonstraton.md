@@ -8,7 +8,7 @@ The script below will fetch the latest _Arabidopsis thaliana_ coding sequences a
 3. download the protein domain to GO term mappings, and finally, 
 4. tabulate the type and number of GO terms for each sequence.
 
-Please not the comment below about the run time. You may want to try a smaller subset to test the commands, or simply read through the steps to understand what each command is doing. Once this process completes you should be able to explore the results with Ontologizer, as explained in the next section.
+Please note the comment below about the run time. You may want to try a smaller subset to test the commands, or simply read through the steps to understand what each command is doing. Once this process completes you should be able to explore the results with Ontologizer, as explained in the next section.
  
 ```bash
  #!/bin/bash
