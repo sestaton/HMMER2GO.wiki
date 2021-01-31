@@ -9,6 +9,12 @@ The script below will fetch the latest _Arabidopsis thaliana_ coding sequences a
 4. tabulate the type and number of GO terms for each sequence.
 
 Please note the comment below about the run time. You may want to try a smaller subset to test the commands, or simply read through the steps to understand what each command is doing. Once this process completes you should be able to explore the results with Ontologizer, as explained in the next section.
+
+If we are using Docker, let's consider that our input data is under the current working directory in a directory called `work` and the Pfam DB is in a directory called `/db`. The following Docker command would mount both of these directories:
+
+    docker run -it --name hmmer2go-con -v $(pwd)/work:/work:Z -v /db:/db:Z sestaton/hmmer2go
+
+Ideally the following script would be in the `work` directory. Inside the Docker container, you can change to the `/work` directory and run the script.
  
 ```bash
  #!/bin/bash
@@ -41,7 +47,7 @@ time hmmer2go mapterms -i $pfam_out -o $pfam_GO --map
 time hmmer2go map2gaf -i $pfam_GO -o $pfam_GAF -s 'Arabidopsis thaliana'
 ```
 
-This script will take about one day to run (more specifically, it took ~17 hours on my machine), so use `nohup` or your queuing system. Note that you will have to edit line 12 above and add the location of the Pfam HMM models you want to use. The expected output should be:
+This script will take about one day to run (more specifically, it took ~24 hours on a small cloud instance), so use `nohup` or your queuing system (e.g., `nohup bash hmmer2go.sh 2>&1 > hmmer2go.out &`). Note that you will have to edit line 12 above and add the location of the Pfam HMM models you want to use (these need to be formatted with `hmmpress`). The expected output should be:
 
     32553 query sequences with 32553 GO terms mapped in file Arabidopsis_thaliana_GOterm_mapping.tsv.
 
