@@ -1,9 +1,12 @@
+This brief guide will show you how to get GO term associations for your genes using HMMER2GO, and also generate statistics for a study set using Ontologizer.
+
+## HMMER2GO
 The script below will fetch the latest _Arabidopsis thaliana_ coding sequences and run the full analysis. In order of processing, the following script will:
 
- 1) find the longest ORF for each sequence and translate them, 
- 2) search the translated ORFs for domain matches, 
- 3) download the protein domain to GO term mappings, and finally, 
- 4) tabulate the type and number of GO terms for each sequence.
+1. find the longest ORF for each sequence and translate them, 
+2. search the translated ORFs for domain matches, 
+3. download the protein domain to GO term mappings, and finally, 
+4. tabulate the type and number of GO terms for each sequence.
 
 ```bash
  #!/bin/bash
@@ -40,5 +43,26 @@ This script will take about one day to run (more specifically, it took ~17 hours
 
     32553 query sequences with 32553 GO terms mapped in file Arabidopsis_thaliana_GOterm_mapping.tsv.
 
+## Ontologizer
 
+First, you will have to download [Ontologizer](http://ontologizer.de/intro/) and have Java installed. The following is a very simple example. The study set in a real use case would be derived from some experimental result.
 
+Generate the population set:
+    egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | cut -f2 | sort > athal_popset.txt
+
+For the sake of example, we will create a study set of IDs based on the description (replace <term description> with any terms of interest, for example, "ATP"):
+    egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_popset.txt
+
+    #!/bin/bash
+
+    # Download the same GO ontology used by HMMER2GO
+    wget http://purl.obolibrary.org/obo/go/go-basic.obo
+
+    gaf=Arabidopsis_thaliana_GOterm_mapping.gaf
+
+    java -jar Ontologizer.jar \
+         -s athal_studyset.txt \
+         -a $gaf \
+         -g go.obo \
+         -p athal_popset.txt \
+         -o athal_ontologizer
