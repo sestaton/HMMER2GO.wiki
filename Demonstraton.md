@@ -1,4 +1,4 @@
-This brief guide will show you how to get GO term associations for your genes using HMMER2GO, and also generate statistics for a study set using Ontologizer.
+This brief guide will show you how to get GO term associations for your genes using HMMER2GO, and also analyze the GO associations for a study set of genes using Ontologizer.
 
 ## HMMER2GO
 The script below will fetch the latest _Arabidopsis thaliana_ coding sequences and run the full analysis. In order of processing, the following script will:
