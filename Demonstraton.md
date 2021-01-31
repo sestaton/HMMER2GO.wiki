@@ -53,7 +53,7 @@ Generate the population set:
 
     egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | cut -f2 | sort > athal_popset.txt
 
-For the sake of example, we will create a study set of IDs based on the description (replace <term description> with any terms of interest, for example, "ATP"):
+For the sake of example, we will create a study set of IDs based on the description (replace "term description" with any terms of interest, for example, "ATP"):
 
     egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_popset.txt
 
