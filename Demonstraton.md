@@ -63,7 +63,7 @@ With the population and study sets prepared, we can now run Ontologizer:
 #!/bin/bash
 
 # Download the same GO ontology used by HMMER2GO
-wget http://purl.obolibrary.org/obo/go/go-basic.obo
+wget http://purl.obolibrary.org/obo/go.obo
 
 gaf=Arabidopsis_thaliana_GOterm_mapping.gaf
 
