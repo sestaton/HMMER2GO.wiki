@@ -55,7 +55,7 @@ Generate the population set:
 
 For the sake of example, we will create a study set of IDs based on the description (replace "term description" with any terms of interest, for example, "ATP"):
 
-    egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_popset.txt
+    egrep -v "^\!" Arabidopsis_thaliana_GOterm_mapping.tsv | grep <term description> | cut -f2 | sort > athal_studyset.txt
 
 With the population and study sets prepared, we can now run Ontologizer:
 
