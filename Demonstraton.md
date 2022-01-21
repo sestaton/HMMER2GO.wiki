@@ -17,11 +17,9 @@ If we are using Docker, let's consider that our input data is under the current 
 Ideally the following script would be in the `work` directory. Inside the Docker container, you can change to the `/work` directory and run the script.
  
 ```bash
- #!/bin/bash
+#!/bin/bash
 
-set -euo pipefail
-
-cd `pwd`
+wd=$(pwd)
 
 Athal_cdscmp=Arabidopsis_thaliana.TAIR10.cds.all.fa.gz
 Athal_base=$(echo ${Athal_cdscmp} | sed 's/\.fa.*//')
@@ -29,10 +27,23 @@ Athal_orfs=${Athal_base}_orfs.faa
 pfam_out=${Athal_base}_orfs_Pfam-A.tblout
 pfam_GO=${Athal_base}_orfs_Pfam-A_GO.tsv
 pfam_GAF=${Athal_base}_orfs_Pfam-A_GO_mapping.gaf
-pfam_db=/db/pfam/latest/Pfam-A.hmm # Edit to the location of the models you want to use
+pfam_db=`pwd`/db/pfam/latest/Pfam-A.hmm # Edit to the location of the models you want to use
 
+## Set up Pfam-A DB
+pfam_dir=$(dirname $pfam_db)
+pfam_file=$(basename $pfam_db)
+pfam_dl=${pfam_file}.gz
+
+mkdir -p $pfam_dir && cd $pfam_dir
+wget -q "http://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam35.0/Pfam-A.hmm.gz"
+gunzip $pfam_dl
+hmmpress $pfam_file
+
+cd $wd
+
+## Fetch latest A. thaliana CDS models
 wget -q -O $Athal_cdscmp \
-     http://ftp.gramene.org/release-63/fasta/arabidopsis_thaliana/cds/Arabidopsis_thaliana.TAIR10.cds.all.fa.gz
+     "http://ftp.gramene.org/CURRENT_RELEASE/fasta/arabidopsis_thaliana/cds/Arabidopsis_thaliana.TAIR10.cds.all.fa.gz"
 
 ## Get longest ORF for each cDNA
 time hmmer2go getorf --choose -i $Athal_cdscmp -o $Athal_orfs
@@ -47,9 +58,9 @@ time hmmer2go mapterms -i $pfam_out -o $pfam_GO --map
 time hmmer2go map2gaf -i $pfam_GO -o $pfam_GAF -s 'Arabidopsis thaliana'
 ```
 
-This script will take about one day to run (more specifically, it took ~24 hours on a small cloud instance), so use `nohup` or your queuing system (e.g., `nohup bash hmmer2go.sh 2>&1 > hmmer2go.out &`). Note that you will have to edit line 12 above and add the location of the Pfam HMM models you want to use (these need to be formatted with `hmmpress`). The expected output should be:
+This script will take about 9 hours to run (on a small cloud instance, though you can speed this up using multiple processors), so use `nohup` or your queuing system (e.g., `nohup bash hmmer2go.sh 2>&1 > hmmer2go.out &`). Note that this script fetches the latest Pfam models and creates the required database to run HMMER2GO. If you have a set of existing models you want to use, perhaps created with the `hmmer2go pfamsearch` command, then you will have to edit line 12 above and add the location of the Pfam HMM models you want to use (these need to be formatted with `hmmpress`, which will be handled by `hmmer2go pfamsearch --createdb`). The expected output should be:
 
-    32553 query sequences with 32553 GO terms mapped in file Arabidopsis_thaliana_GOterm_mapping.tsv.
+    32579 query sequences with 32579 GO terms mapped in file Arabidopsis_thaliana_GOterm_mapping.tsv.
 
 ## Ontologizer
 
