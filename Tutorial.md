@@ -84,6 +84,6 @@ The first output file is a tab-delimited table with a description of each domain
 
 Some statistical analysis packages, such as Ontologizer, require a GAF file as input. This can be created with the `hmmer2go map2gaf` command.
 
-    hmmer2go map2gaf -i genes_orfs_Pfam-A_GO_GOterm_mapping.tsv -o genes_orfs_Pfam-A_GO_GOterm_mapping.gaf -s 'Helianthus annuus'
+    hmmer2go map2gaf -i genes_orfs_Pfam-A_GO.tsv -o genes_orfs_Pfam-A_GO_GOterm_mapping.gaf -s 'Helianthus annuus'
 
 The species name is required and it should be given in quotes as shown above. 
